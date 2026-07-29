@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicles | Velocity Car Rentals</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header__container">
+            <a href="index.html" class="header__logo">
+                <span class="header__logo-icon">&#128663;</span>
+                <span class="header__logo-text">Velocity</span>
+            </a>
+            <nav class="header__nav" role="navigation" aria-label="Main navigation">
+                <ul class="header__nav-list" id="nav-list">
+                    <li><a href="index.html" class="header__nav-link">Home</a></li>
+                    <li><a href="vehicles.html" class="header__nav-link active">Vehicles</a></li>
+                    <li><a href="locations.html" class="header__nav-link">Locations</a></li>
+                    <li><a href="deals.html" class="header__nav-link">Deals</a></li>
+                    <li><a href="contact.html" class="header__nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="header__menu-toggle" aria-label="Open navigation menu" aria-expanded="false" id="menu-toggle">
+                <span class="header__menu-icon"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero__container">
+            <h1 class="page-hero__title">Our Fleet</h1>
+            <p class="page-hero__subtitle">Find the perfect vehicle for your trip</p>
+        </div>
+    </section>
+
+    <!-- Vehicle Listing -->
+    <section class="vehicle-listing">
+        <div class="vehicle-listing__container">
+            <!-- Filters Sidebar -->
+            <aside class="filters" aria-label="Vehicle filters">
+                <h2 class="filters__title">Filter Vehicles</h2>
+                <form id="filter-form">
+                    <fieldset class="filters__group">
+                        <legend>Vehicle Type</legend>
+                        <label class="filters__checkbox">
+                            <input type="checkbox" name="type" value="economy"> Economy
+                        </label>
+                        <label class="filters__checkbox">
+                            <input type="checkbox" name="type" value="compact"> Compact
+                        </label>
+                        <label class="filters__checkbox">
+                            <input type="checkbox" name="type" value="midsize"> Midsize
+                        </label>
+                        <label class="filters__checkbox">
+                            <input type="checkbox" name="type" value="suv"> SUV
+                        </label>
+                        <label class="filters__checkbox">
+                            <input type="checkbox" name="type" value="luxury"> Luxury
+                        </label>
+                        <label class="filters__checkbox">
+                            <input type="checkbox" name="type" value="truck"> Truck
+                        </label>
+                    </fieldset>
+
+                    <fieldset class="filters__group">
+                        <legend>Price Range</legend>
+                        <label for="price-range" class="filters__range-label">
+                            Up to: <span id="price-value">$150</span>/day
+                        </label>
+                        <input type="range" id="price-range" name="price" min="20" max="150" value="150" step="5">
+                    </fieldset>
+
+                    <fieldset class="filters__group">
+                        <legend>Features</legend>
+                        <label class="filters__checkbox">
+                            <input type="checkbox" name="features" value="bluetooth"> Bluetooth
+                        </label>
+                        <label class="filters__checkbox">
+                            <input type="checkbox" name="features" value="backup-camera"> Backup Camera
+                        </label>
+                        <label class="filters__checkbox">
+                            <input type="checkbox" name="features" value="gps"> GPS Navigation
+                        </label>
+                        <label class="filters__checkbox">
+                            <input type="checkbox" name="features" value="heated-seats"> Heated Seats
+                        </label>
+                    </fieldset>
+
+                    <button type="submit" class="btn btn--primary filters__apply">Apply Filters</button>
+                    <button type="reset" class="btn btn--secondary filters__reset">Reset</button>
+                </form>
+            </aside>
+
+            <!-- Vehicle Grid -->
+            <div class="vehicle-listing__results">
+                <div class="vehicle-listing__header">
+                    <p class="vehicle-listing__count" id="results-count">Showing 6 vehicles</p>
+                    <div class="vehicle-listing__sort">
+                        <label for="sort-by">Sort by:</label>
+                        <select id="sort-by">
+                            <option value="recommended">Recommended</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name">Name A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="vehicle-listing__grid" id="vehicle-grid">
+                    <article class="vehicle-card" data-category="economy" data-price="35">
+                        <div class="vehicle-card__image">
+                            <img src="images/economy-sedan.svg" alt="Economy Sedan" loading="lazy">
+                            <span class="vehicle-card__badge">Best Value</span>
+                        </div>
+                        <div class="vehicle-card__content">
+                            <h3 class="vehicle-card__title">Economy Sedan</h3>
+                            <p class="vehicle-card__description">Honda Civic or similar</p>
+                            <ul class="vehicle-card__features">
+                                <li>5 Passengers</li>
+                                <li>2 Bags</li>
+                                <li>Automatic</li>
+                                <li>Bluetooth</li>
+                            </ul>
+                            <div class="vehicle-card__footer">
+                                <span class="vehicle-card__price">$35<small>/day</small></span>
+                                <button class="vehicle-card__cta" data-vehicle="Economy Sedan" data-price="35">Reserve</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="vehicle-card" data-category="compact" data-price="42">
+                        <div class="vehicle-card__image">
+                            <img src="images/compact.svg" alt="Compact Car" loading="lazy">
+                        </div>
+                        <div class="vehicle-card__content">
+                            <h3 class="vehicle-card__title">Compact Car</h3>
+                            <p class="vehicle-card__description">Toyota Corolla or similar</p>
+                            <ul class="vehicle-card__features">
+                                <li>5 Passengers</li>
+                                <li>3 Bags</li>
+                                <li>Automatic</li>
+                                <li>Backup Camera</li>
+                            </ul>
+                            <div class="vehicle-card__footer">
+                                <span class="vehicle-card__price">$42<small>/day</small></span>
+                                <button class="vehicle-card__cta" data-vehicle="Compact Car" data-price="42">Reserve</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="vehicle-card" data-category="midsize" data-price="48">
+                        <div class="vehicle-card__image">
+                            <img src="images/midsize.svg" alt="Midsize Sedan" loading="lazy">
+                        </div>
+                        <div class="vehicle-card__content">
+                            <h3 class="vehicle-card__title">Midsize Sedan</h3>
+                            <p class="vehicle-card__description">Nissan Altima or similar</p>
+                            <ul class="vehicle-card__features">
+                                <li>5 Passengers</li>
+                                <li>3 Bags</li>
+                                <li>Automatic</li>
+                                <li>GPS Navigation</li>
+                            </ul>
+                            <div class="vehicle-card__footer">
+                                <span class="vehicle-card__price">$48<small>/day</small></span>
+                                <button class="vehicle-card__cta" data-vehicle="Midsize Sedan" data-price="48">Reserve</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="vehicle-card" data-category="suv" data-price="55">
+                        <div class="vehicle-card__image">
+                            <img src="images/suv.svg" alt="Midsize SUV" loading="lazy">
+                            <span class="vehicle-card__badge badge--popular">Most Popular</span>
+                        </div>
+                        <div class="vehicle-card__content">
+                            <h3 class="vehicle-card__title">Midsize SUV</h3>
+                            <p class="vehicle-card__description">Toyota RAV4 or similar</p>
+                            <ul class="vehicle-card__features">
+                                <li>5 Passengers</li>
+                                <li>4 Bags</li>
+                                <li>Automatic</li>
+                                <li>Backup Camera</li>
+                            </ul>
+                            <div class="vehicle-card__footer">
+                                <span class="vehicle-card__price">$55<small>/day</small></span>
+                                <button class="vehicle-card__cta" data-vehicle="Midsize SUV" data-price="55">Reserve</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="vehicle-card" data-category="luxury" data-price="89">
+                        <div class="vehicle-card__image">
+                            <img src="images/luxury-sedan.svg" alt="Luxury Sedan" loading="lazy">
+                            <span class="vehicle-card__badge badge--premium">Premium</span>
+                        </div>
+                        <div class="vehicle-card__content">
+                            <h3 class="vehicle-card__title">Luxury Sedan</h3>
+                            <p class="vehicle-card__description">BMW 5 Series or similar</p>
+                            <ul class="vehicle-card__features">
+                                <li>5 Passengers</li>
+                                <li>3 Bags</li>
+                                <li>Automatic</li>
+                                <li>Heated Seats</li>
+                            </ul>
+                            <div class="vehicle-card__footer">
+                                <span class="vehicle-card__price">$89<small>/day</small></span>
+                                <button class="vehicle-card__cta" data-vehicle="Luxury Sedan" data-price="89">Reserve</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="vehicle-card" data-category="truck" data-price="65">
+                        <div class="vehicle-card__image">
+                            <img src="images/truck.svg" alt="Full-Size Pickup" loading="lazy">
+                        </div>
+                        <div class="vehicle-card__content">
+                            <h3 class="vehicle-card__title">Full-Size Pickup</h3>
+                            <p class="vehicle-card__description">Ford F-150 or similar</p>
+                            <ul class="vehicle-card__features">
+                                <li>3 Passengers</li>
+                                <li>2 Bags</li>
+                                <li>Automatic</li>
+                                <li>Bluetooth</li>
+                            </ul>
+                            <div class="vehicle-card__footer">
+                                <span class="vehicle-card__price">$65<small>/day</small></span>
+                                <button class="vehicle-card__cta" data-vehicle="Full-Size Pickup" data-price="65">Reserve</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer__container">
+            <div class="footer__bottom">
+                <p>&copy; 2026 Velocity Car Rentals. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal__overlay" id="modal-overlay"></div>
+        <div class="modal__content">
+            <button class="modal__close" id="modal-close" aria-label="Close booking dialog">&times;</button>
+            <h2 class="modal__title" id="modal-title">Confirm Reservation</h2>
+            <div class="modal__body" id="modal-body"></div>
+            <div class="modal__actions">
+                <button class="btn btn--secondary" id="modal-cancel">Cancel</button>
+                <button class="btn btn--primary" id="modal-confirm">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

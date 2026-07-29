@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deals | Velocity Car Rentals</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Notification Banner -->
+    <div class="notification-banner" id="notification-banner" role="alert" data-severity="success">
+        <div class="notification-banner__content">
+            <span class="notification-banner__icon">&#127881;</span>
+            <p class="notification-banner__message">
+                <strong>Limited Time:</strong> Book any SUV for 7+ days and receive a free GPS upgrade.
+            </p>
+        </div>
+        <div class="notification-banner__actions">
+            <button class="notification-banner__dismiss" aria-label="Dismiss notification" id="dismiss-banner">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header__container">
+            <a href="index.html" class="header__logo">
+                <span class="header__logo-icon">&#128663;</span>
+                <span class="header__logo-text">Velocity</span>
+            </a>
+            <nav class="header__nav" role="navigation" aria-label="Main navigation">
+                <ul class="header__nav-list" id="nav-list">
+                    <li><a href="index.html" class="header__nav-link">Home</a></li>
+                    <li><a href="vehicles.html" class="header__nav-link">Vehicles</a></li>
+                    <li><a href="locations.html" class="header__nav-link">Locations</a></li>
+                    <li><a href="deals.html" class="header__nav-link active">Deals</a></li>
+                    <li><a href="contact.html" class="header__nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="header__menu-toggle" aria-label="Open navigation menu" aria-expanded="false" id="menu-toggle">
+                <span class="header__menu-icon"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero__container">
+            <h1 class="page-hero__title">Current Deals</h1>
+            <p class="page-hero__subtitle">Save more on your next rental</p>
+        </div>
+    </section>
+
+    <!-- Deals Content -->
+    <section class="deals-section">
+        <div class="deals-section__container">
+            <div class="deals-grid">
+                <article class="deal-card deal-card--featured">
+                    <div class="deal-card__badge">Featured</div>
+                    <h3 class="deal-card__title">Summer Weekly Special</h3>
+                    <p class="deal-card__description">Get 20% off any weekly rental (7+ days). Perfect for summer road trips and family vacations.</p>
+                    <div class="deal-card__details">
+                        <span class="deal-card__code">Code: SUMMER20</span>
+                        <span class="deal-card__expiry">Expires: Aug 31, 2026</span>
+                    </div>
+                    <a href="vehicles.html" class="btn btn--primary">Book Now</a>
+                </article>
+
+                <article class="deal-card">
+                    <h3 class="deal-card__title">Weekend Getaway</h3>
+                    <p class="deal-card__description">Rent Friday through Monday and get the 4th day free. Available on all vehicle classes.</p>
+                    <div class="deal-card__details">
+                        <span class="deal-card__code">Code: WEEKEND4</span>
+                        <span class="deal-card__expiry">Ongoing</span>
+                    </div>
+                    <a href="vehicles.html" class="btn btn--primary">Book Now</a>
+                </article>
+
+                <article class="deal-card">
+                    <h3 class="deal-card__title">Airport Express</h3>
+                    <p class="deal-card__description">Skip the line with our Airport Express program. Pre-register and walk straight to your car.</p>
+                    <div class="deal-card__details">
+                        <span class="deal-card__code">Free to join</span>
+                        <span class="deal-card__expiry">Always available</span>
+                    </div>
+                    <a href="contact.html" class="btn btn--secondary">Sign Up</a>
+                </article>
+
+                <article class="deal-card">
+                    <h3 class="deal-card__title">SUV Family Pack</h3>
+                    <p class="deal-card__description">Book any SUV for 7+ days and receive complimentary GPS navigation and a child car seat.</p>
+                    <div class="deal-card__details">
+                        <span class="deal-card__code">Code: SUVFAMILY</span>
+                        <span class="deal-card__expiry">Expires: Sep 15, 2026</span>
+                    </div>
+                    <a href="vehicles.html" class="btn btn--primary">Book Now</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer__container">
+            <div class="footer__bottom">
+                <p>&copy; 2026 Velocity Car Rentals. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Car Rentals</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Notification Banner -->
+    <div class="notification-banner" id="notification-banner" role="alert" data-severity="information">
+        <div class="notification-banner__content">
+            <span class="notification-banner__icon">&#9432;</span>
+            <p class="notification-banner__message">
+                <strong>Summer Special:</strong> Get 20% off weekly rentals through August 31st. Use code <strong>SUMMER20</strong> at checkout.
+            </p>
+        </div>
+        <div class="notification-banner__actions">
+            <a href="vehicles.html" class="notification-banner__cta">Browse Deals</a>
+            <button class="notification-banner__dismiss" aria-label="Dismiss notification" id="dismiss-banner">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header__container">
+            <a href="index.html" class="header__logo">
+                <span class="header__logo-icon">&#128663;</span>
+                <span class="header__logo-text">Velocity</span>
+            </a>
+            <nav class="header__nav" role="navigation" aria-label="Main navigation">
+                <ul class="header__nav-list" id="nav-list">
+                    <li><a href="index.html" class="header__nav-link active">Home</a></li>
+                    <li><a href="vehicles.html" class="header__nav-link">Vehicles</a></li>
+                    <li><a href="locations.html" class="header__nav-link">Locations</a></li>
+                    <li><a href="deals.html" class="header__nav-link">Deals</a></li>
+                    <li><a href="contact.html" class="header__nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="header__menu-toggle" aria-label="Open navigation menu" aria-expanded="false" id="menu-toggle">
+                <span class="header__menu-icon"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero__container">
+            <div class="hero__content">
+                <h1 class="hero__title">Find Your Perfect Ride</h1>
+                <p class="hero__subtitle">Reliable rentals at unbeatable prices. From economy to luxury, we've got you covered.</p>
+            </div>
+
+            <!-- Search Form -->
+            <form class="search-form" id="search-form" aria-label="Search for available vehicles">
+                <h2 class="search-form__title">Reserve Your Vehicle</h2>
+                <div class="search-form__grid">
+                    <div class="search-form__field">
+                        <label for="pickup-location">Pick-up Location</label>
+                        <input type="text" id="pickup-location" name="pickup-location" placeholder="City, airport, or address" required autocomplete="off">
+                        <div class="search-form__suggestions" id="location-suggestions" role="listbox" aria-label="Location suggestions"></div>
+                    </div>
+                    <div class="search-form__field">
+                        <label for="pickup-date">Pick-up Date</label>
+                        <input type="date" id="pickup-date" name="pickup-date" required>
+                    </div>
+                    <div class="search-form__field">
+                        <label for="return-date">Return Date</label>
+                        <input type="date" id="return-date" name="return-date" required>
+                    </div>
+                    <div class="search-form__field">
+                        <label for="vehicle-type">Vehicle Type</label>
+                        <select id="vehicle-type" name="vehicle-type">
+                            <option value="">All Types</option>
+                            <option value="economy">Economy</option>
+                            <option value="compact">Compact</option>
+                            <option value="midsize">Midsize</option>
+                            <option value="suv">SUV</option>
+                            <option value="luxury">Luxury</option>
+                            <option value="truck">Truck</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="search-form__submit" id="search-submit">Search Available Vehicles</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Featured Vehicles -->
+    <section class="featured" aria-labelledby="featured-heading">
+        <div class="featured__container">
+            <h2 class="featured__title" id="featured-heading">Popular Vehicles</h2>
+            <div class="featured__grid">
+                <article class="vehicle-card" data-category="economy">
+                    <div class="vehicle-card__image">
+                        <img src="images/economy-sedan.svg" alt="Economy Sedan - Honda Civic or similar" loading="lazy">
+                        <span class="vehicle-card__badge">Best Value</span>
+                    </div>
+                    <div class="vehicle-card__content">
+                        <h3 class="vehicle-card__title">Economy Sedan</h3>
+                        <p class="vehicle-card__description">Honda Civic or similar</p>
+                        <ul class="vehicle-card__features">
+                            <li>5 Passengers</li>
+                            <li>2 Bags</li>
+                            <li>Automatic</li>
+                        </ul>
+                        <div class="vehicle-card__footer">
+                            <span class="vehicle-card__price">$35<small>/day</small></span>
+                            <a href="vehicles.html" class="vehicle-card__cta">Reserve</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="vehicle-card" data-category="suv">
+                    <div class="vehicle-card__image">
+                        <img src="images/suv.svg" alt="Midsize SUV - Toyota RAV4 or similar" loading="lazy">
+                        <span class="vehicle-card__badge badge--popular">Most Popular</span>
+                    </div>
+                    <div class="vehicle-card__content">
+                        <h3 class="vehicle-card__title">Midsize SUV</h3>
+                        <p class="vehicle-card__description">Toyota RAV4 or similar</p>
+                        <ul class="vehicle-card__features">
+                            <li>5 Passengers</li>
+                            <li>4 Bags</li>
+                            <li>Automatic</li>
+                        </ul>
+                        <div class="vehicle-card__footer">
+                            <span class="vehicle-card__price">$55<small>/day</small></span>
+                            <a href="vehicles.html" class="vehicle-card__cta">Reserve</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="vehicle-card" data-category="luxury">
+                    <div class="vehicle-card__image">
+                        <img src="images/luxury-sedan.svg" alt="Luxury Sedan - BMW 5 Series or similar" loading="lazy">
+                        <span class="vehicle-card__badge badge--premium">Premium</span>
+                    </div>
+                    <div class="vehicle-card__content">
+                        <h3 class="vehicle-card__title">Luxury Sedan</h3>
+                        <p class="vehicle-card__description">BMW 5 Series or similar</p>
+                        <ul class="vehicle-card__features">
+                            <li>5 Passengers</li>
+                            <li>3 Bags</li>
+                            <li>Automatic</li>
+                        </ul>
+                        <div class="vehicle-card__footer">
+                            <span class="vehicle-card__price">$89<small>/day</small></span>
+                            <a href="vehicles.html" class="vehicle-card__cta">Reserve</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="benefits" aria-labelledby="benefits-heading">
+        <div class="benefits__container">
+            <h2 class="benefits__title" id="benefits-heading">Why Choose Velocity?</h2>
+            <div class="benefits__grid">
+                <div class="benefit-card">
+                    <span class="benefit-card__icon">&#128176;</span>
+                    <h3 class="benefit-card__title">No Hidden Fees</h3>
+                    <p class="benefit-card__description">Transparent pricing with no surprise charges at pickup.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-card__icon">&#128336;</span>
+                    <h3 class="benefit-card__title">24/7 Support</h3>
+                    <p class="benefit-card__description">Roadside assistance and customer service around the clock.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-card__icon">&#127775;</span>
+                    <h3 class="benefit-card__title">Free Cancellation</h3>
+                    <p class="benefit-card__description">Plans change. Cancel up to 24 hours before pickup at no cost.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-card__icon">&#128205;</span>
+                    <h3 class="benefit-card__title">50+ Locations</h3>
+                    <p class="benefit-card__description">Convenient pickup at major airports and city centers nationwide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer__container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <span class="footer__logo">&#128663; Velocity</span>
+                    <p class="footer__tagline">Your journey starts here.</p>
+                </div>
+                <div class="footer__links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="vehicles.html">Vehicles</a></li>
+                        <li><a href="locations.html">Locations</a></li>
+                        <li><a href="deals.html">Deals</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer__links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Roadside Assistance</a></li>
+                        <li><a href="#">Rental Policy</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+                <div class="footer__links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Settings</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Velocity Car Rentals. All rights reserved.</p>
+                <div class="footer__social" aria-label="Social media links">
+                    <a href="#" aria-label="Facebook">FB</a>
+                    <a href="#" aria-label="Twitter">X</a>
+                    <a href="#" aria-label="Instagram">IG</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal__overlay" id="modal-overlay"></div>
+        <div class="modal__content">
+            <button class="modal__close" id="modal-close" aria-label="Close booking dialog">&times;</button>
+            <h2 class="modal__title" id="modal-title">Confirm Reservation</h2>
+            <div class="modal__body" id="modal-body">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal__actions">
+                <button class="btn btn--secondary" id="modal-cancel">Cancel</button>
+                <button class="btn btn--primary" id="modal-confirm">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
