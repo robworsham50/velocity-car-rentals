@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://robworsham50.github.io/velocity-car-rentals/sitemap.xml

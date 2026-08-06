@@ -1,0 +1,157 @@
+# Azure DevOps pipeline — Playwright smoke tests (Velocity Car Rentals)
+#
+# The primary CI for this repo is GitHub Actions (.github/workflows/smoke.yml).
+# This file is kept working so the same suite can run in ADO unchanged — useful
+# when the consuming team's estate is ADO rather than GitHub.
+#
+# Setup (one time):
+#   1. Project settings > Service connections > New > GitHub, authorize the repo
+#   2. Pipelines > New pipeline > GitHub > robworsham50/velocity-car-rentals
+#   3. Point at this file. No variable groups needed — the site is public and
+#      has no login. (If auth is ever added: SMOKE_USER / SMOKE_PASS as SECRET
+#      variables, and reference them under env: — see the run step below.)
+
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+
+# Nightly run. Cron is UTC — 11:00 UTC is 6am CST / 7am CDT.
+schedules:
+  - cron: '0 11 * * *'
+    displayName: Nightly smoke
+    branches:
+      include: [main]
+    always: true
+
+parameters:
+  - name: target
+    displayName: Target
+    type: string
+    default: local
+    # local = playwright.config.ts starts the bundled static server.
+    # pages = run against the deployed GitHub Pages site.
+    values: [local, pages]
+  - name: browsers
+    displayName: Browsers to run
+    type: string
+    default: chromium
+    values: [chromium, all]
+
+variables:
+  - name: baseUrlPages
+    value: 'https://robworsham50.github.io/velocity-car-rentals'
+  - name: NODE_VERSION
+    value: '20.x'
+  # Keeps the browser download cache inside the workspace so we can cache it.
+  - name: PLAYWRIGHT_BROWSERS_PATH
+    value: $(Pipeline.Workspace)/ms-playwright
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+jobs:
+  - job: SmokeTests
+    displayName: Run smoke tests
+    timeoutInMinutes: 30
+
+    steps:
+      - checkout: self
+        fetchDepth: 1
+
+      - task: NodeTool@0
+        displayName: Use Node $(NODE_VERSION)
+        inputs:
+          versionSpec: $(NODE_VERSION)
+
+      # BASE_URL is set ONLY for target=pages. Left empty, playwright.config.ts
+      # starts the local static server instead. The two modes are mutually
+      # exclusive on purpose: a green local run must never stand in for a
+      # verified deployment.
+      - script: |
+          set -e
+          if [ "${{ parameters.target }}" = "pages" ]; then
+            echo "##vso[task.setvariable variable=BASE_URL]$(baseUrlPages)"
+            echo "Target: deployed Pages site -> $(baseUrlPages)"
+          else
+            echo "##vso[task.setvariable variable=BASE_URL]"
+            echo "Target: local static server"
+          fi
+        displayName: Resolve target URL
+
+      # Cache node_modules keyed on the lockfile.
+      - task: Cache@2
+        displayName: Cache npm
+        inputs:
+          key: 'npm | "$(Agent.OS)" | package-lock.json'
+          restoreKeys: 'npm | "$(Agent.OS)"'
+          path: $(System.DefaultWorkingDirectory)/node_modules
+        continueOnError: true
+
+      - script: npm ci
+        displayName: Install dependencies
+
+      # Browser binaries are ~400MB. Caching them cuts several minutes per run.
+      - task: Cache@2
+        displayName: Cache Playwright browsers
+        inputs:
+          key: 'playwright | "$(Agent.OS)" | package-lock.json'
+          path: $(PLAYWRIGHT_BROWSERS_PATH)
+        continueOnError: true
+
+      # Download only what will actually run — installing all three engines for
+      # a chromium-only run wastes minutes on every build.
+      - script: |
+          if [ "${{ parameters.browsers }}" = "all" ]; then
+            npx playwright install --with-deps
+          else
+            npx playwright install --with-deps chromium
+          fi
+        displayName: Install browsers
+
+      - script: |
+          if [ "${{ parameters.browsers }}" = "all" ]; then
+            npx playwright test
+          else
+            npx playwright test --project=chromium
+          fi
+        displayName: Run smoke tests
+        env:
+          CI: 'true'
+          BASE_URL: $(BASE_URL)
+          # Uncomment if the site requires auth, and define these as SECRET
+          # pipeline variables. Referencing them here is what maps a secret into
+          # the process env — secrets are not auto-exposed to scripts.
+          # SMOKE_USER: $(SMOKE_USER)
+          # SMOKE_PASS: $(SMOKE_PASS)
+
+      # condition: always() so results still publish when tests fail —
+      # otherwise a red build shows no detail, which is the moment you need it.
+      - task: PublishTestResults@2
+        displayName: Publish results to Tests tab
+        condition: always()
+        inputs:
+          testResultsFormat: JUnit
+          testResultsFiles: 'reports/junit-results.xml'
+          testRunTitle: 'Smoke — ${{ parameters.target }} — $(Build.BuildNumber)'
+          mergeTestResults: true
+          failTaskOnFailedTests: true
+
+      - task: PublishPipelineArtifact@1
+        displayName: Publish HTML report
+        condition: always()
+        inputs:
+          targetPath: 'reports'
+          artifact: 'smoke-report-$(Build.BuildId)'
+
+      # Traces/screenshots for failures only.
+      - task: PublishPipelineArtifact@1
+        displayName: Publish failure traces
+        condition: failed()
+        inputs:
+          targetPath: 'test-results'
+          artifact: 'failure-traces-$(Build.BuildId)'
+        continueOnError: true
