@@ -1,0 +1,134 @@
+{
+  "$comment": "THE ONLY FILE MOST CHANGES NEED. Add a page here and you get 4 more tests, no code edits.",
+
+  "project": "Velocity Car Rentals",
+  "$comment_baseUrl": "Local default mirrors the GitHub Pages project path (/velocity-car-rentals). Override with BASE_URL=https://robworsham50.github.io/velocity-car-rentals to smoke the deployed site.",
+  "baseUrl": "http://localhost:4173/velocity-car-rentals",
+
+  "auth": {
+    "$comment": "Public demo site — no login. Left configured so it is obvious where credentials would go.",
+    "enabled": false,
+    "loginPath": "/login",
+    "usernameSelector": "#username",
+    "passwordSelector": "#password",
+    "submitSelector": "button[type=submit]",
+    "successIndicator": "[data-testid=user-menu]",
+    "usernameEnvVar": "SMOKE_USER",
+    "passwordEnvVar": "SMOKE_PASS"
+  },
+
+  "globalElements": {
+    "$comment": "Shared header/nav/footer are on all 5 pages, so one break is a site-wide break.",
+    "header": "header.header",
+    "footer": "footer.footer",
+    "nav": "nav.header__nav a.header__nav-link"
+  },
+
+  "pages": [
+    {
+      "name": "Home",
+      "path": "/index.html",
+      "expectTitle": "Velocity Car Rentals",
+      "expectHeading": "Find Your Perfect Ride",
+      "$comment": "#search-form is the primary conversion path — reservation search.",
+      "expectElements": ["#search-form", "#notification-banner"],
+      "critical": true
+    },
+    {
+      "name": "Vehicles",
+      "path": "/vehicles.html",
+      "expectTitle": "Vehicles",
+      "expectHeading": "Our Fleet",
+      "$comment": "#vehicle-grid is JS-rendered/filtered — catches a broken filter script.",
+      "expectElements": ["#filter-form", "#vehicle-grid", "#results-count"],
+      "critical": true
+    },
+    {
+      "name": "Deals",
+      "path": "/deals.html",
+      "expectTitle": "Deals",
+      "expectHeading": "Current Deals",
+      "critical": false
+    },
+    {
+      "name": "Locations",
+      "path": "/locations.html",
+      "expectTitle": "Locations",
+      "expectHeading": "Our Locations",
+      "critical": false
+    },
+    {
+      "name": "Contact",
+      "path": "/contact.html",
+      "expectTitle": "Contact Us",
+      "expectHeading": "Contact Us",
+      "expectElements": ["#contact-form"],
+      "critical": true
+    }
+  ],
+
+  "forms": [
+    {
+      "$comment": "submit=true is safe here and ONLY here: the handler is client-side (preventDefault, no fetch), so nothing leaves the browser and no data is stored.",
+      "name": "Contact form",
+      "path": "/contact.html",
+      "submit": true,
+      "fields": [
+        { "selector": "#contact-name", "value": "Smoke Test" },
+        { "selector": "#contact-email", "value": "smoke-test@example.com" },
+        { "selector": "#contact-phone", "value": "5555551234" },
+        { "selector": "#contact-subject", "value": "feedback" },
+        { "selector": "#contact-message", "value": "Automated smoke test submission — please ignore." }
+      ],
+      "submitSelector": ".contact-form__submit",
+      "$comment_success": "#form-success starts [hidden]; JS unhides it. Asserting it proves the success state actually renders — an unacknowledged submit makes users resubmit.",
+      "successIndicator": "#form-success",
+      "$comment_api": "null on purpose: no network call to assert a body against. The moment a real backend is added, set this — HTTP 200 does not mean the submission succeeded.",
+      "successApiPattern": null
+    }
+  ],
+
+  "links": {
+    "$comment": "Internal only. External font CDNs are excluded — a Google outage is not a defect in this site.",
+    "enabled": true,
+    "checkExternal": false,
+    "maxLinks": 60,
+    "ignorePatterns": ["mailto:", "tel:", "javascript:", "fonts.googleapis.com", "fonts.gstatic.com"]
+  },
+
+  "seo": {
+    "$comment": "expectedHost guards the cutover bug: a canonical still pointing at a preview/staging host after go-live.",
+    "enabled": true,
+    "requireCanonical": true,
+    "requireMetaDescription": true,
+    "requireSingleH1": true,
+    "expectedHost": "robworsham50.github.io",
+    "$comment_forbidden": "Do NOT add 'PLACEHOLDER' here — it substring-matches the legitimate placeholder= HTML attribute and fails every page with a form hint. The check scans raw HTML, so keep these to strings that never appear in valid markup.",
+    "forbiddenStrings": ["lorem ipsum", "TODO:", "FIXME"]
+  },
+
+  "a11y": {
+    "$comment": "Structural only — lang, alt text, skip link. Not a substitute for axe-core.",
+    "enabled": true,
+    "requireImgAlt": true,
+    "requireLangAttribute": true,
+    "requireSkipLink": false
+  },
+
+  "performance": {
+    "$comment": "Static site on localhost or a CDN. 5s is generous and only catches real regressions.",
+    "enabled": true,
+    "maxLoadTimeMs": 5000
+  },
+
+  "behavior": {
+    "$comment": "Defaults carried from the template. See README before changing any of these.",
+    "waitStrategy": "domcontentloaded",
+    "settleDelayMs": 500,
+    "$comment_overlays": "The notification banner (z-100) and modal (z-1000) both exist here. Threshold 900 hides the modal scrim but leaves the banner visible so the Home page can still assert it.",
+    "dismissOverlays": true,
+    "overlayMinZIndex": 900,
+    "assertLandedPath": true,
+    "ignoreConsolePatterns": ["favicon", "Content Security Policy", "third-party cookie", "fonts.googleapis.com"]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$comment": "Playwright transpiles TS itself and does not need this. It exists so editors and a bare `npx tsc --noEmit` use the same settings — notably a target new enough to iterate a Set, which the link crawler does.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"],
+    "strict": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["tests/**/*.ts", "playwright.config.ts"]
+}

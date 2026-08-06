@@ -1,0 +1,27 @@
+{
+  "name": "velocity-car-rentals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Velocity Car Rentals — fictional demo website, with a config-driven Playwright smoke test suite",
+  "scripts": {
+    "serve": "node scripts/static-server.js",
+    "test": "playwright test",
+    "test:chrome": "playwright test --project=chromium",
+    "test:mobile": "playwright test --project=mobile",
+    "$comment_critical": "Matches the '[CRITICAL] ' title prefix the spec actually emits. Playwright's --grep is a regex, so the brackets must be escaped.",
+    "test:critical": "playwright test --grep \"\\[CRITICAL\\]\"",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:debug": "playwright test --project=chromium --debug",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report reports/html",
+    "install:browsers": "playwright install --with-deps"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
